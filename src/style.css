@@ -102,6 +102,15 @@ main {
     margin-top: auto;
 }
 
+#todo-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 20px;
+    background-color: var(--white);
+    border-radius: 8px;
+}
+
 #todos {
     display: flex;
     flex-direction: column;
@@ -185,4 +194,36 @@ button[type="submit"]:hover {
 .edit-btn:hover,
 #cancel-edit:hover {
     background-color: var(--secondary-hover);
+}
+
+:is(button,
+input,
+textarea,
+select):focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+:is(input:not([type="checkbox"]), select, textarea) {
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--text-color);
+    width: 100%;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#todo-form input[name="title"],
+#todo-form textarea,
+#todo-form button[type="submit"] {
+    grid-column: 1 / -1;
+}
+
+#todo-form:has(#cancel-edit:not([hidden])) button[type="submit"] {
+    grid-column: 1 / 2;
 }
