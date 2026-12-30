@@ -14,6 +14,7 @@ export function renderProjects(projects, container, onSelect, selectedProject, o
         });
 
         deleteProjectButton.textContent = "Delete";
+        deleteProjectButton.classList.add("delete-btn");
         deleteProjectButton.addEventListener("click", () => {
             onDeleteProject(project.id);
         });

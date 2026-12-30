@@ -13,6 +13,9 @@
     --danger-color: #dc2626;
     --border-color: #e2e8f0;
     --white: #ffffff;
+    --primary-hover: #1d4ed8;
+    --danger-hover: #b91c1c;
+    --secondary-hover: #e2e8f0;
 }
 
 .completed {
@@ -155,4 +158,31 @@ button[type="submit"] {
     color: var(--white);
     font-weight: 600;
 
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+.delete-btn {
+    background-color: var(--danger-color);
+    color: var(--white);
+}
+
+.delete-btn:hover {
+    background-color: var(--danger-hover);
+}
+
+.details-btn,
+.edit-btn,
+#cancel-edit {
+    background-color: var(--sidebar-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.details-btn:hover,
+.edit-btn:hover,
+#cancel-edit:hover {
+    background-color: var(--secondary-hover);
 }
