@@ -227,3 +227,36 @@ textarea {
 #todo-form:has(#cancel-edit:not([hidden])) button[type="submit"] {
     grid-column: 1 / 2;
 }
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas: "header"
+                             "sidebar"
+                             "main";
+    }
+
+    #todo-form {
+        grid-template-columns: 1fr;
+    }
+
+    main,
+    aside {
+        padding: 15px;
+
+    }
+
+    .todo-item {
+        grid-template-columns: auto repeat(2, 1fr);
+    }
+
+    .todo-text {
+        grid-column: 2 / -1;
+        overflow-wrap: anywhere;
+    }
+
+    .details-btn {
+        grid-column: 2 / 3;
+    }
+}
