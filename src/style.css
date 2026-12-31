@@ -260,3 +260,18 @@ textarea {
         grid-column: 2 / 3;
     }
 }
+
+.empty-message {
+    text-align: center;
+    color: #64748b;
+    padding: 30px;
+    font-style: italic;
+    background-color: var(--white);
+    border: 1px dashed var(--border-color);
+    border-radius: 8px;
+}
+
+.todo-item.overdue {
+    border-left: 5px solid var(--danger-color);
+    background-color: #fef2f2;
+}

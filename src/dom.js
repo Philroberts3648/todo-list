@@ -1,3 +1,5 @@
+import { isOverDue } from "./todo.js";
+
 export function renderProjects(projects, container, onSelect, selectedProject, onDeleteProject) {
     container.replaceChildren();
 
@@ -32,6 +34,14 @@ export function renderProjects(projects, container, onSelect, selectedProject, o
 export function renderTodos(project, container, onChange, onDelete, onEdit) {
     container.replaceChildren();
 
+    if(project.todos.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.classList.add("empty-message");
+        emptyMessage.textContent = "You have no tasks yet. Add a todo to get started.";
+        container.append(emptyMessage);
+        return;
+    }
+
     project.todos.forEach(todo => {
         const div = document.createElement("div");
         const deleteButton = document.createElement("button");
@@ -42,6 +52,13 @@ export function renderTodos(project, container, onChange, onDelete, onEdit) {
         const detailsContainer = document.createElement("div");
         const description = document.createElement("p");
         const priority = document.createElement("p");
+
+        function updateTodoStyles() {
+            todoText.classList.toggle("completed", todo.completed);
+            div.classList.toggle("overdue", isOverDue(todo));
+        }
+
+        div.classList.add("todo-item");
 
         editButton.textContent = "Edit";
         editButton.classList.add("edit-btn");
@@ -72,17 +89,17 @@ export function renderTodos(project, container, onChange, onDelete, onEdit) {
         checkbox.type = "checkbox";
         checkbox.checked = todo.completed;
 
-        todoText.classList.toggle("completed", todo.completed);
+        updateTodoStyles();
+
         todoText.classList.add(todo.priority.toLowerCase());
         todoText.classList.add("todo-text");
         todoText.textContent = `Title: ${todo.title} || Due date: ${todo.dueDate}.`;
         
         checkbox.addEventListener("change", () => {
             onChange(todo, checkbox.checked);
-            todoText.classList.toggle("completed", todo.completed);
-        });
 
-        div.classList.add("todo-item");
+            updateTodoStyles();
+        });
 
         div.append(
             checkbox, 

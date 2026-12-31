@@ -1,3 +1,5 @@
+import { getTodaysDate } from "./date.js";
+
 export function createTodo(title, description, dueDate, priority) {
     return {
         title, 
@@ -23,4 +25,10 @@ export function updateTodo(todo, title, description, dueDate, priority) {
     todo.description = description;
     todo.dueDate = dueDate;
     todo.priority = priority;
+}
+
+export function isOverDue(todo) {
+    const today = getTodaysDate();
+
+    return todo.dueDate < today && !todo.completed;
 }
