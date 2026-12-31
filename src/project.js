@@ -1,3 +1,5 @@
+import { isOverDue } from "./todo.js";
+
 export function createProject(name) {
     return {
         name,
@@ -22,3 +24,19 @@ export function deleteProject(projects, projectId) {
     }
 }
 
+export function getProjectStats(project) {
+    const totalTodos = project.todos.length;
+
+    const completedTodos = project.todos.filter(todo => todo.completed).length;
+
+    const overdueTodos = project.todos.filter(isOverDue).length;
+
+    const pendingTodos = totalTodos - completedTodos;
+
+    return {
+        totalTodos,
+        completedTodos,
+        pendingTodos,
+        overdueTodos,
+    }
+}

@@ -16,6 +16,8 @@
     --primary-hover: #1d4ed8;
     --danger-hover: #b91c1c;
     --secondary-hover: #e2e8f0;
+    --success-color: #15803d;
+    --warning-color: #b45309;
 }
 
 .completed {
@@ -274,4 +276,30 @@ textarea {
 .todo-item.overdue {
     border-left: 5px solid var(--danger-color);
     background-color: #fef2f2;
+}
+
+#project-stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 15px;
+    background-color: var(--white);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.stat-total {
+    color: var(--primary-color);
+}
+
+.stat-completed {
+    color: var(--success-color);
+}
+
+.stat-pending {
+    color: var(--warning-color);
+}
+
+.stat-overdue {
+    color: var(--danger-color);
 }

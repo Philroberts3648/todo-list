@@ -1,7 +1,7 @@
 import { createTodo, updateTodo, setTodoCompleted } from "./todo.js";
-import { createProject, addTodo, deleteTodo, deleteProject } from "./project.js";
+import { createProject, addTodo, deleteTodo, deleteProject, getProjectStats } from "./project.js";
 import { loadProjects, saveProjects } from "./storage.js";
-import { renderProjects, renderTodos } from "./dom.js";
+import { renderProjects, renderTodos, renderProjectStats } from "./dom.js";
 
 const projectsContainer = document.querySelector("#projects");
 const todosContainer = document.querySelector("#todos");
@@ -9,12 +9,14 @@ const todoForm = document.querySelector("#todo-form");
 const projectForm = document.querySelector("#project-form");
 const submitButton = todoForm.querySelector("button[type='submit']");
 const cancelButton = document.querySelector("#cancel-edit");
+const projectStats = document.querySelector("#project-stats");
 
 const projectTitle = document.querySelector("#project-title");
 
 function handleTodoChange(todo, completed) {
     setTodoCompleted(todo, completed);
     saveProjects(projects);
+    refreshStats();
 }
 
 const projects = loadProjects();
@@ -41,7 +43,9 @@ function handleEditTodo(todo) {
 }
 
 function refreshTodos() {
-    projectTitle.textContent = `${selectedProject.name}(${selectedProject.todos.length})`;
+    projectTitle.textContent = `${selectedProject.name}`;
+
+    refreshStats();
     
     renderTodos(
         selectedProject, 
@@ -50,6 +54,12 @@ function refreshTodos() {
         handleDeleteTodo, 
         handleEditTodo
     );
+}
+
+function refreshStats() {
+    const stats = getProjectStats(selectedProject);
+    renderProjectStats(stats, projectStats);
+
 }
 
 function refreshProjects() {

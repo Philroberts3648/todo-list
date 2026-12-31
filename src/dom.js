@@ -113,3 +113,27 @@ export function renderTodos(project, container, onChange, onDelete, onEdit) {
     });
 }
 
+export function renderProjectStats(stats, container) {
+    container.replaceChildren();
+
+    const totalTasks = document.createElement("span");
+    const completedTasks = document.createElement("span");
+    const pendingTasks = document.createElement("span");
+    const overdueTasks = document.createElement("span");
+
+    totalTasks.classList.add("stat-total");
+
+    completedTasks.classList.add("stat-completed");
+
+    overdueTasks.classList.add("stat-overdue");
+
+    pendingTasks.classList.add("stat-pending");
+
+    totalTasks.textContent = `Total task: ${stats.totalTodos}`;
+    completedTasks.textContent = `Completed task: ${stats.completedTodos}`;
+    pendingTasks.textContent = `Pending task: ${stats.pendingTodos}`;
+    overdueTasks.textContent = `Overdue task: ${stats.overdueTodos}`;
+
+    container.append(totalTasks, completedTasks, pendingTasks, overdueTasks);
+}
+
