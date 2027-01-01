@@ -1,3 +1,4 @@
+import "./style.css";
 import { createTodo, updateTodo, setTodoCompleted } from "./todo.js";
 import { createProject, addTodo, deleteTodo, deleteProject, getProjectStats, projectExists } from "./project.js";
 import { loadProjects, saveProjects } from "./storage.js";
