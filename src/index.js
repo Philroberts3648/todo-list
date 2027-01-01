@@ -1,5 +1,5 @@
 import { createTodo, updateTodo, setTodoCompleted } from "./todo.js";
-import { createProject, addTodo, deleteTodo, deleteProject, getProjectStats } from "./project.js";
+import { createProject, addTodo, deleteTodo, deleteProject, getProjectStats, projectExists } from "./project.js";
 import { loadProjects, saveProjects } from "./storage.js";
 import { renderProjects, renderTodos, renderProjectStats } from "./dom.js";
 
@@ -84,10 +84,15 @@ refreshTodos();
 todoForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const formData = new FormData(todoForm);
-    const title = formData.get("title");
-    const description = formData.get("description");
+    const title = formData.get("title").trim();
+    const description = formData.get("description").trim();
     const dueDate = formData.get("dueDate");
     const priority = formData.get("priority");
+
+    if(!title) {
+        alert('Kindly provide a valid "Title".');
+        return;
+    }
 
     if (editingTodo) {
         updateTodo(editingTodo, title, description, dueDate, priority);
@@ -113,7 +118,17 @@ projectForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const projectFormData = new FormData(projectForm);
-    const projectName = projectFormData.get("projectName");
+    const projectName = projectFormData.get("projectName").trim();
+
+    if(!projectName) {
+        alert("Please enter a valid project name.");
+        return;
+    }
+
+    if(projectExists(projects, projectName)) {
+        alert(`A project named "${projectName}" already exists.`);
+        return;
+    }
 
     const newProject = createProject(projectName);
     projects.push(newProject);

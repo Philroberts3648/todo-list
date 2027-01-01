@@ -40,3 +40,7 @@ export function getProjectStats(project) {
         overdueTodos,
     }
 }
+
+export function projectExists(projects, projectName) {
+    return projects.some(project => project.name.toLowerCase() === projectName.toLowerCase());
+}
