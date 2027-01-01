@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0"><script type=module src=index.mjs></script><link rel=stylesheet href=index.css><title>Todo List</title></head><body>
+    <header>
+        <h1>Todo List</h1>
+    </header>
+
+    <aside>
+        <h2>Projects</h2>
+
+        <div id=projects></div>
+
+        <form id=project-form>
+            <input name=projectName placeholder="Project name" required>
+            <button type=submit>Add Project</button>
+        </form>
+    </aside>
+
+    <main>
+        <h2 id=project-title></h2>
+
+        <div id=project-stats></div>
+
+        <div id=todos></div> 
+
+        <form id=todo-form>
+            <input name=title placeholder=Title required>
+
+            <textarea name=description placeholder=Description></textarea>
+
+            <input type=date name=dueDate required>
+
+            <select name=priority>
+                <option value=Low>Low</option>
+                <option value=Medium>Medium</option>
+                <option value=High>High</option>
+            </select>
+
+            <button type=submit>Add Todo</button>
+            <button type=button id=cancel-edit hidden>Cancel</button>
+        </form>
+
+    </main>
+
+</body></html>
